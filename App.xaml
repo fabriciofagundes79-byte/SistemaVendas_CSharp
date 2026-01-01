@@ -1,0 +1,16 @@
+<Application x:Class="SistemaVendas.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="LoginWindow.xaml">
+    <Application.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="CharacterCasing" Value="Upper"/>
+        </Style>
+        <Style TargetType="PasswordBox">
+            <!-- PasswordBox não tem CharacterCasing, mas podemos tratar no código se necessário -->
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </Application.Resources>
+</Application>

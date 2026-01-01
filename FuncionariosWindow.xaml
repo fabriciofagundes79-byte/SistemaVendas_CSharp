@@ -1,0 +1,152 @@
+<Window x:Class="SistemaVendas.FuncionariosWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cadastro de Funcionários" Height="700" Width="900"
+        WindowStartupLocation="CenterScreen" Background="White">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="CADASTRO DE FUNCIONÁRIOS" FontSize="20" FontWeight="Bold" Foreground="#2D3E50" Margin="10,0,0,10"/>
+
+        <TabControl Grid.Row="1" Background="Transparent" BorderThickness="0,1,0,0">
+            <!-- Aba Geral -->
+            <TabItem Header="Geral" Padding="20,10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="15" MaxWidth="800" HorizontalAlignment="Left">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.ColumnSpan="12" Text="DADOS DO FUNCIONÁRIO" FontWeight="Bold" Foreground="#27AE60" Margin="0,0,0,15"/>
+                        
+                        <!-- ID e Ativo -->
+                        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,10,10">
+                            <TextBlock Text="ID" FontWeight="Bold"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox x:Name="txtId" Width="60" Height="35" IsReadOnly="True" Background="#F0F2F5" VerticalContentAlignment="Center"/>
+                                <Button x:Name="btnPesquisar" Content="🔍" Width="35" Height="35" Margin="5,0,0,0" Click="btnPesquisar_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <CheckBox x:Name="chkAtivo" Grid.Row="1" Grid.Column="10" Grid.ColumnSpan="2" Content="ATIVO" IsChecked="True" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,10,0,0"/>
+
+                        <!-- Nome e Documentos -->
+                        <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="8" Margin="0,0,10,10">
+                            <TextBlock Text="NOME COMPLETO" FontWeight="Bold"/>
+                            <TextBox x:Name="txtNome" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2" Grid.Column="8" Grid.ColumnSpan="4" Margin="0,0,0,10">
+                            <TextBlock Text="CPF" FontWeight="Bold"/>
+                            <TextBox x:Name="txtCPF" Height="35" VerticalContentAlignment="Center" TextChanged="txtCPF_TextChanged"/>
+                            <TextBlock x:Name="lblValidaCPF" Text="CPF Inválido" Foreground="Red" FontSize="10" FontWeight="Bold" Visibility="Collapsed"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="4" Margin="0,0,10,10">
+                            <TextBlock Text="RG" FontWeight="Bold"/>
+                            <TextBox x:Name="txtRG" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="3" Grid.Column="4" Grid.ColumnSpan="4" Margin="0,0,10,10">
+                            <TextBlock Text="TELEFONE" FontWeight="Bold"/>
+                            <TextBox x:Name="txtTelefone" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="3" Grid.Column="8" Grid.ColumnSpan="4" Margin="0,0,0,10">
+                            <TextBlock Text="E-MAIL" FontWeight="Bold"/>
+                            <TextBox x:Name="txtEmail" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Endereço -->
+                        <StackPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="8" Margin="0,0,10,10">
+                            <TextBlock Text="ENDEREÇO" FontWeight="Bold"/>
+                            <TextBox x:Name="txtEndereco" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="4" Grid.Column="8" Grid.ColumnSpan="4" Margin="0,0,0,10">
+                            <TextBlock Text="CIDADE" FontWeight="Bold"/>
+                            <TextBox x:Name="txtCidade" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,10,10">
+                            <TextBlock Text="UF" FontWeight="Bold"/>
+                            <TextBox x:Name="txtEstado" Height="35" MaxLength="2" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="5" Grid.Column="2" Grid.ColumnSpan="3" Margin="0,0,10,10">
+                            <TextBlock Text="CEP" FontWeight="Bold"/>
+                            <TextBox x:Name="txtCEP" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Dados Profissionais -->
+                        <TextBlock Grid.Row="6" Grid.ColumnSpan="12" Text="DADOS PROFISSIONAIS" FontWeight="Bold" Foreground="#27AE60" Margin="0,15,0,15"/>
+
+                        <StackPanel Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="4" Margin="0,0,10,10">
+                            <TextBlock Text="CARGO" FontWeight="Bold"/>
+                            <TextBox x:Name="txtCargo" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="7" Grid.Column="4" Grid.ColumnSpan="3" Margin="0,0,10,10">
+                            <TextBlock Text="SALÁRIO" FontWeight="Bold"/>
+                            <TextBox x:Name="txtSalario" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="7" Grid.Column="7" Grid.ColumnSpan="2" Margin="0,0,10,10">
+                            <TextBlock Text="ADMISSÃO" FontWeight="Bold"/>
+                            <DatePicker x:Name="dtAdmissao" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="7" Grid.Column="9" Grid.ColumnSpan="3" Margin="0,0,0,10">
+                            <TextBlock Text="DEMISSÃO" FontWeight="Bold"/>
+                            <DatePicker x:Name="dtDemissao" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Aba Observações -->
+            <TabItem Header="Observações" Padding="20,10">
+                <Grid Margin="15">
+                    <StackPanel>
+                        <TextBlock Text="OBSERVAÇÕES" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <TextBox x:Name="txtObservacoes" Height="200" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <!-- Botões de Ação -->
+        <Border Grid.Row="2" Background="#F1F3F4" Margin="-10" Padding="20">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="btnNovo" Content="NOVO" Width="100" Height="35" Margin="0,0,10,0" Background="White" Click="btnNovo_Click"/>
+                <Button x:Name="btnExcluir" Content="EXCLUIR" Width="100" Height="35" Margin="0,0,10,0" Background="#E74C3C" Foreground="White" Click="btnExcluir_Click"/>
+                <Button x:Name="btnSalvar" Content="SALVAR" Width="120" Height="35" Background="#27AE60" Foreground="White" FontWeight="Bold" Click="btnSalvar_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

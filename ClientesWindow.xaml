@@ -1,0 +1,313 @@
+<Window x:Class="SistemaVendas.ClientesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cadastro de Clientes" Height="700" Width="900"
+        WindowStartupLocation="CenterScreen" Background="White"
+        KeyDown="Window_KeyDown">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="CADASTRO DE CLIENTES" FontSize="20" FontWeight="Bold" Foreground="#2D3E50" Margin="10,0,0,10"/>
+
+        <TabControl x:Name="tcPrincipal" Grid.Row="1" Background="Transparent" BorderThickness="0,1,0,0" SelectionChanged="tcPrincipal_SelectionChanged">
+            <!-- Aba Geral -->
+            <TabItem x:Name="tiGeral" Header="Geral" Padding="20,10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="15" MaxWidth="800" HorizontalAlignment="Left">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.ColumnSpan="12" Text="DADOS DO CLIENTE" FontWeight="Bold" Foreground="#27AE60" Margin="0,0,0,15"/>
+                        
+                        <!-- ID, Grupo e Ativo -->
+                        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,10,10">
+                            <TextBlock Text="ID" FontWeight="Bold"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox x:Name="txtId" Width="60" Height="35" IsReadOnly="True" Background="#F0F2F5" VerticalContentAlignment="Center"/>
+                                <Button x:Name="btnPesquisar" Content="🔍" Width="35" Height="35" Margin="5,0,0,0" Click="btnPesquisar_Click" ToolTip="Pesquisar Cliente"/>
+                                <Button x:Name="btnSincronizar" Content="🔄" Width="35" Height="35" Margin="5,0,0,0" Click="btnSincronizar_Click" ToolTip="Sincronizar Banco de Dados (Corrigir Erros de ID)"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="3" Margin="0,0,10,10">
+                            <TextBlock Text="GRUPO" FontWeight="Bold"/>
+                            <ComboBox x:Name="cbGrupo" Height="35" DisplayMemberPath="Nome" SelectedValuePath="Id" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="1" Grid.Column="5" Grid.ColumnSpan="2" Margin="0,0,10,10">
+                            <TextBlock Text="PRAZO (DIAS)" FontWeight="Bold"/>
+                            <TextBox x:Name="txtPrazo" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <CheckBox x:Name="chkAtivo" Grid.Row="1" Grid.Column="8" Grid.ColumnSpan="2" Content="ATIVO" IsChecked="True" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,10,0,0"/>
+                        <CheckBox x:Name="chkBloqueado" Grid.Row="1" Grid.Column="10" Grid.ColumnSpan="2" Content="BLOQUEADO" IsChecked="False" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,10,0,0" Foreground="Red" FontWeight="Bold"/>
+
+                        <!-- Nome e Documento -->
+                        <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="5" Margin="0,0,10,10">
+                            <TextBlock Text="NOME COMPLETO" FontWeight="Bold"/>
+                            <TextBox x:Name="txtNome" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2" Grid.Column="5" Grid.ColumnSpan="4" Margin="0,0,10,10">
+                            <TextBlock Text="APELIDO / NOME FANTASIA" FontWeight="Bold"/>
+                            <TextBox x:Name="txtApelido" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2" Grid.Column="9" Grid.ColumnSpan="3" Margin="0,0,0,10">
+                            <TextBlock Text="CPF/CNPJ" FontWeight="Bold"/>
+                            <TextBox x:Name="txtDocumento" Height="35" VerticalContentAlignment="Center" TextChanged="txtDocumento_TextChanged"/>
+                            <TextBlock x:Name="lblValidaDocumento" Text="Documento Inválido" Foreground="Red" FontSize="10" FontWeight="Bold" Visibility="Collapsed"/>
+                        </StackPanel>
+
+                        <!-- RG e Telefone -->
+                        <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="4" Margin="0,0,10,10">
+                            <TextBlock Text="RG/IE" FontWeight="Bold"/>
+                            <TextBox x:Name="txtRG" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="3" Grid.Column="4" Grid.ColumnSpan="4" Margin="0,0,10,10">
+                            <TextBlock Text="TELEFONE" FontWeight="Bold"/>
+                            <TextBox x:Name="txtTelefone" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="3" Grid.Column="8" Grid.ColumnSpan="4" Margin="0,0,0,10">
+                            <TextBlock Text="E-MAIL" FontWeight="Bold"/>
+                            <TextBox x:Name="txtEmail" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Endereço -->
+                        <StackPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="8" Margin="0,0,10,10">
+                            <TextBlock Text="ENDEREÇO" FontWeight="Bold"/>
+                            <TextBox x:Name="txtEndereco" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="4" Grid.Column="8" Grid.ColumnSpan="4" Margin="0,0,0,10">
+                            <TextBlock Text="BAIRRO" FontWeight="Bold"/>
+                            <TextBox x:Name="txtBairro" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Cidade, Estado, CEP -->
+                        <StackPanel Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="6" Margin="0,0,10,10">
+                            <TextBlock Text="CIDADE" FontWeight="Bold"/>
+                            <TextBox x:Name="txtCidade" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="5" Grid.Column="6" Grid.ColumnSpan="2" Margin="0,0,10,10">
+                            <TextBlock Text="UF" FontWeight="Bold"/>
+                            <TextBox x:Name="txtEstado" Height="35" MaxLength="2" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="5" Grid.Column="8" Grid.ColumnSpan="4" Margin="0,0,0,10">
+                            <TextBlock Text="CEP" FontWeight="Bold"/>
+                            <TextBox x:Name="txtCEP" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Crédito e Revenda -->
+                        <Border Grid.Row="6" Grid.ColumnSpan="12" Background="#FFF9C4" CornerRadius="5" Margin="0,10,0,0" Padding="15">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                    <TextBlock Text="LIMITE DE CRÉDITO" FontWeight="Bold"/>
+                                    <TextBox x:Name="txtLimite" Height="35" VerticalContentAlignment="Center"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="0,0,10,0" VerticalAlignment="Center">
+                                    <CheckBox x:Name="chkUsaLimite" Content="USA LIMITE DE CRÉDITO" FontWeight="Bold"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                    <TextBlock Text="TAXA JUROS (%)" FontWeight="Bold"/>
+                                    <TextBox x:Name="txtTaxaJuros" Height="35" VerticalContentAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Row="7" Grid.ColumnSpan="12" Background="#E8F5E9" CornerRadius="5" Margin="0,10,0,0" Padding="15">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,10,0" VerticalAlignment="Center">
+                                    <CheckBox x:Name="chkClienteRevenda" Content="CLIENTE DE REVENDA" FontWeight="Bold" Foreground="#2E7D32"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="MARGEM REVENDA (%)" FontWeight="Bold" Foreground="#2E7D32"/>
+                                    <TextBox x:Name="txtMargemRevenda" Height="35" VerticalContentAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Aba Histórico -->
+            <TabItem x:Name="tiHistorico" Header="Histórico" Padding="20,10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="15">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        
+                        <TextBlock Grid.Row="0" Text="RESUMO DE COMPRAS" FontWeight="Bold" Foreground="#2980B9" Margin="0,0,0,15"/>
+
+                        <UniformGrid Grid.Row="1" Columns="2">
+                            <Border Background="#EBF5FB" Margin="5" Padding="15" CornerRadius="5">
+                                <StackPanel>
+                                    <TextBlock Text="PRIMEIRA COMPRA" FontSize="11" Foreground="#5D6D7E" FontWeight="Bold"/>
+                                    <TextBlock x:Name="lblDataPrimeiraCompra" Text="-" FontSize="16" FontWeight="Bold" Margin="0,5"/>
+                                    <TextBlock x:Name="lblValorPrimeiraCompra" Text="R$ 0,00" FontSize="14" Foreground="#2980B9"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="#EBF5FB" Margin="5" Padding="15" CornerRadius="5">
+                                <StackPanel>
+                                    <TextBlock Text="ÚLTIMA COMPRA" FontSize="11" Foreground="#5D6D7E" FontWeight="Bold"/>
+                                    <TextBlock x:Name="lblDataUltimaCompra" Text="-" FontSize="16" FontWeight="Bold" Margin="0,5"/>
+                                    <TextBlock x:Name="lblValorUltimaCompra" Text="R$ 0,00" FontSize="14" Foreground="#2980B9"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="#FEF5E7" Margin="5" Padding="15" CornerRadius="10" Grid.ColumnSpan="2">
+                                <StackPanel Orientation="Horizontal">
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="MAIOR COMPRA REGISTRADA" FontSize="11" Foreground="#A04000" FontWeight="Bold"/>
+                                        <TextBlock x:Name="lblMaiorCompra" Text="R$ 0,00" FontSize="24" FontWeight="Bold" Foreground="#D35400" Margin="0,5"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <Border Grid.Row="2" Background="#F8F9FA" Margin="0,15,0,10" Padding="10" CornerRadius="5">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <StackPanel Orientation="Horizontal">
+                                    <StackPanel Margin="0,0,15,0">
+                                        <TextBlock Text="INÍCIO" FontSize="10" FontWeight="Bold" Foreground="#555"/>
+                                        <DatePicker x:Name="dtInicioHistorico" Width="120" Height="28" VerticalContentAlignment="Center"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="0,0,15,0">
+                                        <TextBlock Text="FIM" FontSize="10" FontWeight="Bold" Foreground="#555"/>
+                                        <DatePicker x:Name="dtFimHistorico" Width="120" Height="28" VerticalContentAlignment="Center"/>
+                                    </StackPanel>
+                                    <Button x:Name="btnFiltrarHistorico" Content="FILTRAR" Width="100" Height="28" VerticalAlignment="Bottom" 
+                                            Background="#2980B9" Foreground="White" FontWeight="Bold" Click="btnFiltrarHistorico_Click"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Bottom">
+                                    <Button x:Name="btnImprimirHistorico" Content="🖨️ Imprimir" Width="110" Height="28" Background="#607D8B" Foreground="White" FontWeight="Bold" Margin="0,0,5,0" Click="btnImprimirHistorico_Click"/>
+                                    <Button x:Name="btnExportarPDFHistorico" Content="PDF" Width="70" Height="28" Background="#E91E63" Foreground="White" FontWeight="Bold" Margin="0,0,5,0" Click="btnExportarPDFHistorico_Click"/>
+                                    <Button x:Name="btnExportarExcelHistorico" Content="Excel" Width="70" Height="28" Background="#388E3C" Foreground="White" FontWeight="Bold" Click="btnExportarExcelHistorico_Click"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <TextBlock Grid.Row="3" Text="PRODUTOS MAIS COMPRADOS" FontWeight="Bold" Foreground="#2980B9" Margin="0,10,0,10"/>
+                        
+                        <DataGrid x:Name="dgProdutosComprados" Grid.Row="4" AutoGenerateColumns="False" IsReadOnly="True" 
+                                  Background="White" BorderBrush="#DDD" RowHeight="30" Margin="5" MinHeight="200">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding ProdutoId}" Width="60"/>
+                                <DataGridTextColumn Header="PRODUTO" Binding="{Binding NomeProduto}" Width="*"/>
+                                <DataGridTextColumn Header="QTD TOTAL" Binding="{Binding QuantidadeTotal, StringFormat=N2}" Width="100"/>
+                                <DataGridTextColumn Header="ÚLT. PREÇO" Binding="{Binding UltimoPreco, StringFormat=C2}" Width="100"/>
+                                <DataGridTextColumn Header="TOTAL GASTO" Binding="{Binding ValorTotalGasto, StringFormat=C2}" Width="120"/>
+                                <DataGridTextColumn Header="ÚLT. COMPRA" Binding="{Binding DataUltimaCompra, StringFormat=dd/MM/yyyy}" Width="100"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Aba Auditoria -->
+            <TabItem Header="Auditoria" Padding="20,10">
+                <Grid Margin="15">
+                    <Border Background="#F8F9FA" CornerRadius="5" Padding="20" VerticalAlignment="Top">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="CRIADO EM:" FontSize="12" Foreground="#999" FontWeight="Bold"/>
+                                <TextBlock x:Name="lblDataCriacao" Text="-" FontSize="14" Foreground="#666" Margin="0,5,0,15"/>
+                                
+                                <TextBlock Text="CRIADO POR:" FontSize="12" Foreground="#999" FontWeight="Bold"/>
+                                <TextBlock x:Name="lblUsuarioCriacao" Text="-" FontSize="14" Foreground="#666"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="ÚLTIMA ALTERAÇÃO:" FontSize="12" Foreground="#999" FontWeight="Bold"/>
+                                <TextBlock x:Name="lblDataAlteracao" Text="-" FontSize="14" Foreground="#666" Margin="0,5,0,15"/>
+                                
+                                <TextBlock Text="ALTERADO POR:" FontSize="12" Foreground="#999" FontWeight="Bold"/>
+                                <TextBlock x:Name="lblUsuarioAlteracao" Text="-" FontSize="14" Foreground="#666"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </TabItem>
+        </TabControl>
+
+        <!-- Botões de Ação -->
+        <Border Grid.Row="2" Background="#F1F3F4" Margin="-10" Padding="20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="btnImportarDbf" Content="IMPORTAR DBF" Width="130" Height="35" Background="#34495E" Foreground="White" Click="btnImportarDbf_Click"/>
+                    <Button x:Name="btnImportarExcel" Content="IMPORTAR EXCEL" Width="130" Height="35" Background="#1D6F42" Foreground="White" Click="btnImportarExcel_Click" Margin="10,0,0,0"/>
+                    <ProgressBar x:Name="pbImportacao" Width="200" Height="20" Margin="15,0,0,0" Visibility="Collapsed" Maximum="100"/>
+                    <TextBlock x:Name="lblStatusImportacao" VerticalAlignment="Center" Margin="10,0,0,0" Foreground="#34495E" Visibility="Collapsed"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="btnNovo" Content="NOVO" Width="100" Height="35" Margin="0,0,10,0" Background="White" Click="btnNovo_Click"/>
+                    <Button x:Name="btnExcluir" Content="EXCLUIR" Width="100" Height="35" Margin="0,0,10,0" Background="#E74C3C" Foreground="White" Click="btnExcluir_Click"/>
+                    <Button x:Name="btnSalvar" Content="SALVAR" Width="120" Height="35" Background="#27AE60" Foreground="White" FontWeight="Bold" Click="btnSalvar_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

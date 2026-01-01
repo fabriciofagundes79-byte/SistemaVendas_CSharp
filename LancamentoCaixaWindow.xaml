@@ -1,0 +1,45 @@
+<Window x:Class="SistemaVendas.LancamentoCaixaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Novo Lançamento" Height="450" Width="400" WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="lblTitulo" Text="Lançamento" FontSize="20" FontWeight="Bold" Margin="0,0,0,20" HorizontalAlignment="Center"/>
+
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="Descrição:"/>
+            <TextBox x:Name="txtDescricao" Margin="0,5,0,15" Height="25"/>
+
+            <TextBlock Text="Valor:"/>
+            <TextBox x:Name="txtValor" Margin="0,5,0,15" Height="25"/>
+
+            <TextBlock Text="Data:"/>
+            <DatePicker x:Name="dtLancamento" Margin="0,5,0,15" Height="25"/>
+
+            <TextBlock Text="Forma de Pagamento:"/>
+            <ComboBox x:Name="cbForma" Margin="0,5,0,15" Height="25">
+                <ComboBoxItem Content="DINHEIRO" IsSelected="True"/>
+                <ComboBoxItem Content="PIX"/>
+                <ComboBoxItem Content="CARTÃO DÉBITO"/>
+                <ComboBoxItem Content="CARTÃO CRÉDITO"/>
+                <ComboBoxItem Content="TRANSFERÊNCIA"/>
+            </ComboBox>
+
+            <TextBlock Text="Observação:"/>
+            <TextBox x:Name="txtObservacao" Margin="0,5,0,15" Height="50" TextWrapping="Wrap" AcceptsReturn="True"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="btnImprimir" Content="🖨️ Imprimir" Width="110" Height="35" Background="#607D8B" Foreground="White" FontWeight="Bold" Margin="0,0,10,0" Click="btnImprimir_Click"/>
+            <Button x:Name="btnExportarPDF" Content="PDF" Width="80" Height="35" Background="#E91E63" Foreground="White" FontWeight="Bold" Margin="0,0,10,0" Click="btnExportarPDF_Click"/>
+            <Button x:Name="btnExportarExcel" Content="Excel" Width="80" Height="35" Background="#388E3C" Foreground="White" FontWeight="Bold" Margin="0,0,20,0" Click="btnExportarExcel_Click"/>
+            <Button x:Name="btnSalvar" Content="Salvar" Width="100" Height="35" Click="btnSalvar_Click" Background="#4CAF50" Foreground="White" FontWeight="Bold" Margin="0,0,10,0"/>
+            <Button x:Name="btnCancelar" Content="Cancelar" Width="100" Height="35" Click="btnCancelar_Click" Background="#F44336" Foreground="White" FontWeight="Bold"/>
+        </StackPanel>
+    </Grid>
+</Window>

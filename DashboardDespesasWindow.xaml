@@ -1,0 +1,62 @@
+<Window x:Class="SistemaVendas.DashboardDespesasWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+        Title="Dashboard de Despesas" Height="600" Width="900" WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="📊 Dashboard de Despesas" FontSize="26" FontWeight="Bold" Margin="0,0,0,20" Foreground="#2C3E50"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,20">
+            <StackPanel Margin="0,0,15,0">
+                <TextBlock Text="Data Inicial:"/>
+                <DatePicker x:Name="dtInicio" Width="120"/>
+            </StackPanel>
+            <StackPanel Margin="0,0,15,0">
+                <TextBlock Text="Data Final:"/>
+                <DatePicker x:Name="dtFim" Width="120"/>
+            </StackPanel>
+            <Button x:Name="btnFiltrar" Content="🔄 Atualizar" Click="btnFiltrar_Click" Width="120" Height="35" VerticalAlignment="Bottom" Background="#3498DB" Foreground="White" FontWeight="Bold"/>
+            <Button x:Name="btnImprimir" Content="🖨️ Imprimir" Width="110" Height="35" VerticalAlignment="Bottom" Click="btnImprimir_Click" Background="#607D8B" Foreground="White" FontWeight="Bold" Margin="10,0,0,0"/>
+            <Button x:Name="btnExportarPDF" Content="PDF" Width="80" Height="35" VerticalAlignment="Bottom" Click="btnExportarPDF_Click" Background="#E91E63" Foreground="White" FontWeight="Bold" Margin="10,0,0,0"/>
+            <Button x:Name="btnExportarExcel" Content="Excel" Width="80" Height="35" VerticalAlignment="Bottom" Click="btnExportarExcel_Click" Background="#388E3C" Foreground="White" FontWeight="Bold" Margin="10,0,0,0"/>
+        </StackPanel>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="350"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Gráfico de Pizza -->
+            <lvc:PieChart x:Name="chartDespesas" LegendLocation="Bottom" Hoverable="True" Margin="10">
+                <lvc:PieChart.DataTooltip>
+                    <lvc:DefaultTooltip SelectionMode="OnlySender" />
+                </lvc:PieChart.DataTooltip>
+            </lvc:PieChart>
+
+            <!-- Resumo em Lista -->
+            <GroupBox Header="Resumo por Categoria" Grid.Column="1" Margin="10,0,0,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="icResumo">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="#EEE" BorderThickness="0,0,0,1" Padding="10">
+                                    <DockPanel>
+                                        <TextBlock Text="{Binding Chave}" FontWeight="SemiBold" DockPanel.Dock="Left"/>
+                                        <TextBlock Text="{Binding Valor, StringFormat=C2}" HorizontalAlignment="Right" Foreground="#E74C3C" FontWeight="Bold"/>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </GroupBox>
+        </Grid>
+    </Grid>
+</Window>

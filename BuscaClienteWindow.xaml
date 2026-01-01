@@ -1,0 +1,38 @@
+<Window x:Class="SistemaVendas.BuscaClienteWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Pesquisar Cliente" Height="450" Width="600"
+        WindowStartupLocation="CenterScreen" Background="#F0F2F5">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+            <TextBox x:Name="txtBusca" Width="400" Height="35" VerticalContentAlignment="Center" Padding="10,0" KeyDown="txtBusca_KeyDown"/>
+            <Button x:Name="btnBuscar" Content="🔍 Buscar" Width="100" Height="35" Margin="10,0,0,0" Click="btnBuscar_Click" Background="#34495E" Foreground="White" BorderThickness="0"/>
+        </StackPanel>
+
+        <DataGrid x:Name="dgClientes" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" 
+                  SelectionMode="Single" MouseDoubleClick="dgClientes_MouseDoubleClick"
+                  PreviewKeyDown="dgClientes_PreviewKeyDown"
+                  Background="White" BorderThickness="1" BorderBrush="#DDD" GridLinesVisibility="Horizontal">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Nome" Binding="{Binding Nome}" Width="*"/>
+                <DataGridTextColumn Header="Documento" Binding="{Binding Documento}" Width="150"/>
+                <DataGridTextColumn Header="Cidade" Binding="{Binding Cidade}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+            <TextBlock Text="[V] Ver Detalhes" VerticalAlignment="Center" Foreground="#666" FontWeight="Bold" Margin="0,0,15,0"/>
+            <Button x:Name="btnImprimir" Content="🖨️ Imprimir" Width="110" Height="35" Margin="0,0,10,0" Background="#607D8B" Foreground="White" FontWeight="Bold" BorderThickness="0" Click="btnImprimir_Click"/>
+            <Button x:Name="btnExportarPDF" Content="PDF" Width="80" Height="35" Margin="0,0,10,0" Background="#E91E63" Foreground="White" FontWeight="Bold" BorderThickness="0" Click="btnExportarPDF_Click"/>
+            <Button x:Name="btnExportarExcel" Content="Excel" Width="80" Height="35" Margin="0,0,10,0" Background="#388E3C" Foreground="White" FontWeight="Bold" BorderThickness="0" Click="btnExportarExcel_Click"/>
+            <Button x:Name="btnSelecionar" Content="Selecionar" Width="120" Height="35" Click="btnSelecionar_Click" Margin="0,0,10,0" Background="#27AE60" Foreground="White" FontWeight="Bold" BorderThickness="0"/>
+            <Button x:Name="btnFechar" Content="Fechar" Width="100" Height="35" Click="btnCancelar_Click" Background="#95A5A6" Foreground="White" FontWeight="Bold" BorderThickness="0"/>
+        </StackPanel>
+    </Grid>
+</Window>

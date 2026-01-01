@@ -1,0 +1,70 @@
+<Window x:Class="SistemaVendas.LancarDespesaWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Lançar Despesa" Height="500" Width="450"
+        WindowStartupLocation="CenterScreen" Background="White" ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="NOVA DESPESA" FontSize="20" FontWeight="Bold" Foreground="#2D3E50" Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="TIPO DE DESPESA" FontWeight="Bold"/>
+            <ComboBox x:Name="cbTipo" Height="35" Margin="0,5,0,15" DisplayMemberPath="Nome" SelectedValuePath="Id" VerticalContentAlignment="Center"/>
+
+            <TextBlock Text="BENEFICIÁRIO / DESCRIÇÃO" FontWeight="Bold"/>
+            <TextBox x:Name="txtBeneficiario" Height="35" Margin="0,5,0,15" VerticalContentAlignment="Center"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Margin="0,0,10,0">
+                    <TextBlock Text="DATA VENCIMENTO" FontWeight="Bold"/>
+                    <DatePicker x:Name="dtVencimento" Height="35" Margin="0,5,0,15" VerticalContentAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                    <TextBlock Text="VALOR (R$)" FontWeight="Bold"/>
+                    <TextBox x:Name="txtValor" Height="35" Margin="0,5,0,15" VerticalContentAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Text="OBSERVAÇÕES" FontWeight="Bold"/>
+            <TextBox x:Name="txtObservacao" Height="80" Margin="0,5,0,15" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+
+            <CheckBox x:Name="chkPago" Content="MARCAR COMO PAGO" FontWeight="Bold" Margin="0,5,0,10" Checked="chkPago_Checked" Unchecked="chkPago_Unchecked"/>
+            
+            <StackPanel x:Name="panelPagamento" Visibility="Collapsed">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,10,0">
+                        <TextBlock Text="DATA PAGAMENTO" FontWeight="Bold"/>
+                        <DatePicker x:Name="dtPagamento" Height="35" Margin="0,5,0,15" VerticalContentAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                        <TextBlock Text="FORMA PAGTO" FontWeight="Bold"/>
+                        <ComboBox x:Name="cbForma" Height="35" Margin="0,5,0,15" VerticalContentAlignment="Center">
+                            <ComboBoxItem Content="DINHEIRO" IsSelected="True"/>
+                            <ComboBoxItem Content="PIX"/>
+                            <ComboBoxItem Content="CARTÃO"/>
+                            <ComboBoxItem Content="TRANSFERÊNCIA"/>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="btnCancelar" Content="CANCELAR" Width="100" Height="35" Margin="0,0,10,0" Background="#95A5A6" Foreground="White" Click="btnCancelar_Click"/>
+            <Button x:Name="btnSalvar" Content="SALVAR" Width="100" Height="35" Background="#27AE60" Foreground="White" FontWeight="Bold" Click="btnSalvar_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

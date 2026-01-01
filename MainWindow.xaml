@@ -1,0 +1,413 @@
+<Window x:Class="SistemaVendas.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:SistemaVendas"
+        Title="Sistema de Vendas Profissional" Height="600" Width="1000"
+        WindowStartupLocation="CenterScreen" Background="#F0F2F5">
+
+    <Window.Resources>
+        <!-- Estilo para os Botões do Menu -->
+        <Style x:Key="MenuButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#D1D5DB"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="15,0,0,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#3E4F60"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Estilo para os Headers das Categorias -->
+        <Style x:Key="MenuHeaderStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#9CA3AF"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="20,15,0,5"/>
+        </Style>
+
+        <!-- Sombra Suave -->
+        <DropShadowEffect x:Key="DropShadowEffect" BlurRadius="10" ShadowDepth="2" Opacity="0.1" Color="Black"/>
+    </Window.Resources>
+    
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Menu Lateral -->
+        <Border Background="#1F2937" Grid.Column="0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Logo / Título -->
+                <Border Grid.Row="0" Padding="20,30,20,30" Background="#111827">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="&#xEA37;" FontFamily="Segoe MDL2 Assets" Foreground="#3B82F6" FontSize="24" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBlock Text="SISTEMA VENDAS" Foreground="White" FontSize="18" FontWeight="Bold" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Menu Scrollável -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" PanningMode="Both">
+                    <StackPanel Margin="0,10">
+                        
+                        <Button x:Name="btnHome" Style="{StaticResource MenuButtonStyle}" Click="CarregarDashboard_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE80F;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Dashboard" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <TextBlock Text="CADASTROS" Style="{StaticResource MenuHeaderStyle}"/>
+                        <Button x:Name="btnProdutos" Style="{StaticResource MenuButtonStyle}" Click="btnProdutos_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE7B8;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Produtos" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnClientes" Style="{StaticResource MenuButtonStyle}" Click="btnClientes_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE716;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Clientes" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnFornecedores" Style="{StaticResource MenuButtonStyle}" Click="btnFornecedores_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE806;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Fornecedores" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnFuncionarios" Style="{StaticResource MenuButtonStyle}" Click="btnFuncionarios_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Funcionários" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnGruposProdutos" Style="{StaticResource MenuButtonStyle}" Click="btnGruposProdutos_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xED25;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Grupos de Produtos" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnGruposClientes" Style="{StaticResource MenuButtonStyle}" Click="btnGruposClientes_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xED25;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Grupos de Clientes" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnUsuarios" Style="{StaticResource MenuButtonStyle}" Click="btnUsuarios_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE779;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Usuários do Sistema" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <TextBlock Text="OPERAÇÕES" Style="{StaticResource MenuHeaderStyle}"/>
+                        <Button x:Name="btnVendas" Style="{StaticResource MenuButtonStyle}" Click="btnVendas_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE8A1;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Vendas (PDV)" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnEntradaNotas" Style="{StaticResource MenuButtonStyle}" Click="btnEntradaNotas_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE896;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Entrada de Notas" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <TextBlock Text="FINANCEIRO" Style="{StaticResource MenuHeaderStyle}"/>
+                        <Button x:Name="btnLivroCaixa" Style="{StaticResource MenuButtonStyle}" Click="btnLivroCaixa_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE825;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Livro Caixa" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnRelatorioContasReceber" Style="{StaticResource MenuButtonStyle}" Click="btnRelatorioContasReceber_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE99A;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Contas a Receber" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnContasPagar" Style="{StaticResource MenuButtonStyle}" Click="btnContasPagar_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE8D7;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Contas a Pagar" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnDespesas" Style="{StaticResource MenuButtonStyle}" Click="btnDespesas_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE8D7;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Gerenciar Despesas" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnAdiantamentos" Style="{StaticResource MenuButtonStyle}" Click="btnAdiantamentos_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE8D7;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Adiantamentos" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <TextBlock Text="RELATÓRIOS" Style="{StaticResource MenuHeaderStyle}"/>
+                        <Button x:Name="btnRelatorioVendasProduto" Style="{StaticResource MenuButtonStyle}" Click="btnRelatorioVendasProduto_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE99A;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Vendas por Produto" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnRomaneio" Style="{StaticResource MenuButtonStyle}" Click="btnRomaneio_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE8B9;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Romaneio de Carga" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnRelatorioInventario" Style="{StaticResource MenuButtonStyle}" Click="btnRelatorioInventario_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE9D2;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Inventário de Estoque" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnAuditoriaEstoque" Style="{StaticResource MenuButtonStyle}" Click="btnAuditoriaEstoque_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE9D2;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Auditoria de Estoque" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnCurvaABC" Style="{StaticResource MenuButtonStyle}" Click="btnCurvaABC_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE9D2;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Curva ABC Produtos" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnClientesInativos" Style="{StaticResource MenuButtonStyle}" Click="btnClientesInativos_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Clientes Inativos" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnFluxoCaixa" Style="{StaticResource MenuButtonStyle}" Click="btnFluxoCaixa_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE8A5;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Fluxo de Caixa" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnGiroEstoque" Style="{StaticResource MenuButtonStyle}" Click="btnGiroEstoque_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE8B9;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Giro de Estoque" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="btnRankingClientesLucro" Style="{StaticResource MenuButtonStyle}" Click="btnRankingClientesLucro_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE716;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Ranking Clientes" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+
+                        <TextBlock Text="CONFIGURAÇÕES" Style="{StaticResource MenuHeaderStyle}"/>
+                        <Button x:Name="btnConfiguracoes" Style="{StaticResource MenuButtonStyle}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="16"/>
+                                <TextBlock Text="Configurações" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Footer (Usuário) -->
+                <Border Grid.Row="2" Background="#111827" Padding="15">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <Border Width="35" Height="35" CornerRadius="17.5" Background="#3B82F6" Margin="0,0,10,0">
+                                <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock x:Name="lblUsuarioLogado" Text="Usuário" Foreground="White" FontSize="12" FontWeight="Bold"/>
+                                <TextBlock x:Name="lblDataSessao" Text="Data" Foreground="#9CA3AF" FontSize="10"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Button x:Name="btnLogoff" Click="btnLogoff_Click" Background="Transparent" Foreground="#EF4444" BorderThickness="0" Cursor="Hand" HorizontalAlignment="Left" FontSize="12" FontWeight="Bold">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE7E8;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock Text="Sair do Sistema" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Área de Conteúdo -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Top Bar -->
+            <Border Grid.Row="0" Background="White" Padding="25,15" BorderBrush="#E5E7EB" BorderThickness="0,0,0,1">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Dashboard Principal" FontSize="20" FontWeight="Bold" Foreground="#111827"/>
+                        <TextBlock Text="• Visão geral do seu negócio" FontSize="12" Foreground="#6B7280" VerticalAlignment="Center" Margin="10,2,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <!-- Cotações e Clima -->
+                        <Border Background="#F3F4F6" CornerRadius="15" Padding="15,5" Margin="0,0,10,0">
+                            <StackPanel Orientation="Horizontal">
+                                <StackPanel Orientation="Horizontal" Margin="0,0,15,0">
+                                    <TextBlock Text="Dólar " FontSize="11" Foreground="#6B7280" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="lblDolar" Text="R$ 0,00" FontSize="12" FontWeight="Bold" Foreground="#059669" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Margin="0,5"/>
+                                <StackPanel Orientation="Horizontal" Margin="15,0,15,0">
+                                    <TextBlock Text="Euro " FontSize="11" Foreground="#6B7280" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="lblEuro" Text="R$ 0,00" FontSize="12" FontWeight="Bold" Foreground="#2563EB" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Margin="0,5"/>
+                                <StackPanel Orientation="Horizontal" Margin="15,0,0,0">
+                                    <TextBlock x:Name="lblTempo" Text="--" FontSize="12" FontWeight="Bold" Foreground="#D97706" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="lblCidade" Text="-" FontSize="10" Foreground="#9CA3AF" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                        <Button x:Name="btnConfigurarLocal" Content="&#xE713;" FontFamily="Segoe MDL2 Assets" Background="Transparent" BorderThickness="0" Foreground="#6B7280" FontSize="16" Cursor="Hand" Click="btnConfigurarLocal_Click" ToolTip="Configurar Localização"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Dashboard Content -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Background="#F9FAFB">
+                <Grid Margin="25">
+                    <StackPanel>
+                    
+                    <!-- Cards de Indicadores -->
+                    <UniformGrid Columns="3" Margin="0,0,0,25">
+                        <!-- Card Vendas -->
+                        <Border Background="White" CornerRadius="12" Margin="0,0,15,0" Padding="20" BorderBrush="#E5E7EB" BorderThickness="1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="Vendas de Hoje" Foreground="#6B7280" FontSize="13" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="lblVendasHoje" Text="R$ 0,00" Foreground="#111827" FontSize="26" FontWeight="Bold" Margin="0,8,0,0"/>
+                                    <TextBlock Text="Total bruto processado" Foreground="#10B981" FontSize="11" Margin="0,5,0,0"/>
+                                </StackPanel>
+                                <Border Grid.Column="1" Width="45" Height="45" CornerRadius="22.5" Background="#ECFDF5" VerticalAlignment="Top">
+                                    <TextBlock Text="&#xE8A1;" FontFamily="Segoe MDL2 Assets" Foreground="#10B981" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Grid>
+                        </Border>
+
+                        <!-- Card Contas a Receber -->
+                        <Border Background="White" CornerRadius="12" Margin="7,0,7,0" Padding="20" BorderBrush="#E5E7EB" BorderThickness="1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="Contas a Receber" Foreground="#6B7280" FontSize="13" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="lblContasReceber" Text="R$ 0,00" Foreground="#111827" FontSize="26" FontWeight="Bold" Margin="0,8,0,0"/>
+                                    <TextBlock Text="Previsão de recebimento" Foreground="#F59E0B" FontSize="11" Margin="0,5,0,0"/>
+                                </StackPanel>
+                                <Border Grid.Column="1" Width="45" Height="45" CornerRadius="22.5" Background="#FFFBEB" VerticalAlignment="Top">
+                                    <TextBlock Text="&#xE825;" FontFamily="Segoe MDL2 Assets" Foreground="#F59E0B" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Grid>
+                        </Border>
+
+                        <!-- Card Clientes -->
+                        <Border Background="White" CornerRadius="12" Margin="15,0,0,0" Padding="20" BorderBrush="#E5E7EB" BorderThickness="1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="Total de Clientes" Foreground="#6B7280" FontSize="13" FontWeight="SemiBold"/>
+                                    <TextBlock x:Name="lblTotalClientes" Text="0" Foreground="#111827" FontSize="26" FontWeight="Bold" Margin="0,8,0,0"/>
+                                    <TextBlock Text="Base de clientes ativos" Foreground="#3B82F6" FontSize="11" Margin="0,5,0,0"/>
+                                </StackPanel>
+                                <Border Grid.Column="1" Width="45" Height="45" CornerRadius="22.5" Background="#EFF6FF" VerticalAlignment="Top">
+                                    <TextBlock Text="&#xE716;" FontFamily="Segoe MDL2 Assets" Foreground="#3B82F6" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </UniformGrid>
+
+                    <!-- Estoque Baixo -->
+                    <Border Background="White" CornerRadius="12" Padding="25" BorderBrush="#E5E7EB" BorderThickness="1">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,20">
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Width="30" Height="30" CornerRadius="15" Background="#FEF2F2" Margin="0,0,12,0">
+                                        <TextBlock Text="&#xE7BA;" FontFamily="Segoe MDL2 Assets" Foreground="#EF4444" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Alerta de Estoque Baixo" FontSize="18" FontWeight="Bold" Foreground="#111827" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button x:Name="btnImprimirEstoque" Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}" ToolTip="Imprimir" Click="btnImprimirEstoque_Click">
+                                        <TextBlock Text="&#xE749;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#6B7280"/>
+                                    </Button>
+                                    <Button x:Name="btnExportarEstoquePDF" Content="PDF" Margin="10,0" Width="60" Height="30" Background="#EF4444" Foreground="White" FontWeight="Bold" Click="btnExportarEstoquePDF_Click" Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                                        <Button.Resources>
+                                            <Style TargetType="Border">
+                                                <Setter Property="CornerRadius" Value="6"/>
+                                            </Style>
+                                        </Button.Resources>
+                                    </Button>
+                                    <Button x:Name="btnExportarEstoqueExcel" Content="EXCEL" Width="60" Height="30" Background="#10B981" Foreground="White" FontWeight="Bold" Click="btnExportarEstoqueExcel_Click" Style="{StaticResource {x:Static ToolBar.ButtonStyleKey}}">
+                                        <Button.Resources>
+                                            <Style TargetType="Border">
+                                                <Setter Property="CornerRadius" Value="6"/>
+                                            </Style>
+                                        </Button.Resources>
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+
+                            <DataGrid x:Name="dgEstoqueBaixo" AutoGenerateColumns="False" IsReadOnly="True" Background="Transparent" 
+                                      BorderThickness="0" GridLinesVisibility="Horizontal" RowHeight="40"
+                                      HeadersVisibility="Column" HorizontalGridLinesBrush="#F3F4F6">
+                                <DataGrid.ColumnHeaderStyle>
+                                    <Style TargetType="DataGridColumnHeader">
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="Foreground" Value="#6B7280"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                                        <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                        <Setter Property="BorderThickness" Value="0"/>
+                                    </Style>
+                                </DataGrid.ColumnHeaderStyle>
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Código" Binding="{Binding Codigo}" Width="120"/>
+                                    <DataGridTextColumn Header="Produto" Binding="{Binding Nome}" Width="*"/>
+                                    <DataGridTextColumn Header="Qtd Atual" Binding="{Binding Quantidade}" Width="100"/>
+                                    <DataGridTextColumn Header="Estoque Mín." Binding="{Binding EstoqueMinimo}" Width="100"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

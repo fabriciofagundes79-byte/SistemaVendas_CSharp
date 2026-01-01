@@ -1,0 +1,39 @@
+<Window x:Class="SistemaVendas.BaixaAdiantamentoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Baixa de Adiantamento" Height="300" Width="400"
+        WindowStartupLocation="CenterScreen" Background="White" ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="CONFIRMAR PAGAMENTO" FontSize="18" FontWeight="Bold" Foreground="#2D3E50" Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="1">
+            <TextBlock x:Name="lblInfo" Text="Funcionário: -" Margin="0,0,0,5" FontWeight="SemiBold"/>
+            <TextBlock x:Name="lblValor" Text="Valor: R$ 0,00" Margin="0,0,0,15" FontWeight="SemiBold" Foreground="#27AE60"/>
+
+            <TextBlock Text="DATA DO PAGAMENTO" FontWeight="Bold" Margin="0,0,0,5"/>
+            <DatePicker x:Name="dtPagamento" Height="30" Margin="0,0,0,10"/>
+
+            <TextBlock Text="FORMA DE PAGAMENTO" FontWeight="Bold" Margin="0,0,0,5"/>
+            <ComboBox x:Name="cbForma" Height="30" Margin="0,0,0,10">
+                <ComboBoxItem Content="DINHEIRO" IsSelected="True"/>
+                <ComboBoxItem Content="PIX"/>
+                <ComboBoxItem Content="CARTÃO DE DÉBITO"/>
+                <ComboBoxItem Content="TRANSFERÊNCIA"/>
+            </ComboBox>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="btnImprimir" Content="🖨️ Imprimir" Width="110" Height="35" Background="#607D8B" Foreground="White" FontWeight="Bold" Margin="0,0,10,0" Click="btnImprimir_Click"/>
+            <Button x:Name="btnExportarPDF" Content="PDF" Width="80" Height="35" Background="#E91E63" Foreground="White" FontWeight="Bold" Margin="0,0,10,0" Click="btnExportarPDF_Click"/>
+            <Button x:Name="btnExportarExcel" Content="Excel" Width="80" Height="35" Background="#388E3C" Foreground="White" FontWeight="Bold" Margin="0,0,20,0" Click="btnExportarExcel_Click"/>
+            <Button x:Name="btnConfirmar" Content="✅ Confirmar Baixa" Width="130" Height="35" Background="#27AE60" Foreground="White" BorderThickness="0" Click="btnConfirmar_Click"/>
+            <Button x:Name="btnCancelar" Content="❌ Cancelar" Width="100" Height="35" Background="#E74C3C" Foreground="White" BorderThickness="0" Margin="10,0,0,0" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,107 @@
+<Window x:Class="SistemaVendas.AuditoriaEstoqueWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Auditoria de Integridade de Estoque" Height="650" Width="1100" 
+        WindowStartupLocation="CenterScreen" Background="#F5F6F7" UseLayoutRounding="True">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="AUDITORIA DE INTEGRIDADE DE ESTOQUE" FontSize="22" FontWeight="Bold" Foreground="#2C3E50" Margin="0,0,0,5"/>
+            <TextBlock Text="Compara o saldo atual físico com o histórico de entradas (compras) e saídas (vendas)." Foreground="#7F8C8D"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="White" Padding="15" CornerRadius="8" Margin="0,0,0,15" BorderBrush="#DDD" BorderThickness="1">
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="btnRecarregar" Width="150" Height="35" Click="btnRecarregar_Click"
+                        Background="#3498DB" Foreground="White" FontWeight="Bold" BorderThickness="0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE72C;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="14"/>
+                        <TextBlock Text="Recarregar Dados" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <CheckBox x:Name="chkSomenteDivergentes" Content="Exibir apenas divergências" VerticalAlignment="Center" Margin="20,0,0,0" Checked="chkSomenteDivergentes_Changed" Unchecked="chkSomenteDivergentes_Changed"/>
+            </StackPanel>
+        </Border>
+
+        <DataGrid x:Name="dgAuditoria" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True"
+                  Background="White" BorderBrush="#DDD" RowHeight="35" GridLinesVisibility="Horizontal"
+                  HeadersVisibility="Column" BorderThickness="1" AlternatingRowBackground="#F9F9F9">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding ProdutoId}" Width="60"/>
+                <DataGridTextColumn Header="Código" Binding="{Binding Codigo}" Width="100"/>
+                <DataGridTextColumn Header="Produto" Binding="{Binding Nome}" Width="*"/>
+                <DataGridTextColumn Header="Compras (+)" Binding="{Binding TotalComprado, StringFormat=N2}" Width="100">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Vendas (-)" Binding="{Binding TotalVendido, StringFormat=N2}" Width="100">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Saldo Calc." Binding="{Binding EstoqueCalculado, StringFormat=N2}" Width="100" FontWeight="Bold">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Saldo Atual" Binding="{Binding EstoqueAtual, StringFormat=N2}" Width="100" FontWeight="Bold">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Diferença" Binding="{Binding Diferenca, StringFormat=N2}" Width="100">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Status}" Value="FALTA">
+                                    <Setter Property="Foreground" Value="Red"/>
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Status}" Value="EXCESSO">
+                                    <Setter Property="Foreground" Value="Blue"/>
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="80">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="HorizontalAlignment" Value="Center"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Status}" Value="OK">
+                                    <Setter Property="Foreground" Value="Green"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Status}" Value="FALTA">
+                                    <Setter Property="Foreground" Value="Red"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button x:Name="btnFechar" Content="Fechar" Width="100" Height="35" Click="btnFechar_Click"
+                    Background="#95A5A6" Foreground="White" FontWeight="Bold" BorderThickness="0"/>
+        </StackPanel>
+    </Grid>
+</Window>

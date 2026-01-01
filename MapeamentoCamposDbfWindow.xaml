@@ -1,0 +1,28 @@
+<Window x:Class="SistemaVendas.MapeamentoCamposDbfWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Mapeamento de Colunas DBF" Height="500" Width="450"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" Background="#F0F2F5">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="MAPEAMENTO DE COLUNAS" FontSize="18" FontWeight="Bold" Foreground="#2D3E50" Margin="0,0,0,5"/>
+        <TextBlock Grid.Row="1" Text="Associe os campos do sistema às colunas do seu arquivo DBF:" Foreground="#666" TextWrapping="Wrap" Margin="0,0,0,20"/>
+
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel x:Name="pnlCampos">
+                <!-- Os campos serão gerados dinamicamente no Code Behind -->
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button x:Name="btnCancelar" Content="CANCELAR" Width="100" Height="35" Margin="0,0,10,0" Background="White" Click="btnCancelar_Click"/>
+            <Button x:Name="btnImportar" Content="INICIAR IMPORTAÇÃO" Width="150" Height="35" Background="#27AE60" Foreground="White" FontWeight="Bold" Click="btnImportar_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

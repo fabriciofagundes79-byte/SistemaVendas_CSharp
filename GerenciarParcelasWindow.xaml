@@ -1,0 +1,52 @@
+<Window x:Class="SistemaVendas.GerenciarParcelasWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gerenciar Parcelas" Height="450" Width="600" WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Configuração de Parcelas" FontSize="20" FontWeight="Bold" Margin="0,0,0,10"/>
+        
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,15">
+            <StackPanel Margin="0,0,10,0">
+                <TextBlock Text="Total da Nota" FontWeight="Bold"/>
+                <TextBlock x:Name="lblTotalNota" FontSize="16" Foreground="#2980B9"/>
+            </StackPanel>
+            <StackPanel Margin="20,0,10,0">
+                <TextBlock Text="Total Parcelado" FontWeight="Bold"/>
+                <TextBlock x:Name="lblTotalParcelado" FontSize="16" Foreground="#27AE60"/>
+            </StackPanel>
+            <StackPanel Margin="20,0,0,0">
+                <TextBlock Text="Diferença" FontWeight="Bold"/>
+                <TextBlock x:Name="lblDiferenca" FontSize="16" Foreground="#E74C3C"/>
+            </StackPanel>
+        </StackPanel>
+
+        <DataGrid x:Name="dgParcelas" Grid.Row="2" AutoGenerateColumns="False" CanUserAddRows="True" Background="White" Margin="0,0,0,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Vencimento" Binding="{Binding DataVencimento, StringFormat=dd/MM/yyyy, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                <DataGridTextColumn Header="Valor" Binding="{Binding ValorOriginal, StringFormat=N2, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                <DataGridTemplateColumn Width="60">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="🗑️" Click="btnRemoverParcela_Click" Background="Transparent" BorderThickness="0" Cursor="Hand"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <TextBlock Grid.Row="3" Text="* Você pode editar as datas e valores diretamente na tabela." FontStyle="Italic" Foreground="#7F8C8D" Margin="0,0,0,10"/>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="CANCELAR" Width="120" Height="35" Margin="0,0,10,0" Click="btnCancelar_Click" Background="#BDC3C7" BorderThickness="0"/>
+            <Button x:Name="btnConfirmar" Content="CONFIRMAR" Width="120" Height="35" Click="btnConfirmar_Click" Background="#27AE60" Foreground="White" FontWeight="Bold" BorderThickness="0"/>
+        </StackPanel>
+    </Grid>
+</Window>

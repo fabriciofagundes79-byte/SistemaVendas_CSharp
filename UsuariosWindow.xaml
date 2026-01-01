@@ -1,0 +1,84 @@
+<Window x:Class="SistemaVendas.UsuariosWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cadastro de Usuários" Height="500" Width="600"
+        WindowStartupLocation="CenterScreen" Background="White">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="CADASTRO DE USUÁRIOS" FontSize="20" FontWeight="Bold" Foreground="#2D3E50" Margin="10,0,0,10"/>
+
+        <TabControl Grid.Row="1" Background="Transparent" BorderThickness="0,1,0,0">
+            <!-- Aba Geral -->
+            <TabItem Header="Geral" Padding="20,10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="15" MaxWidth="500" HorizontalAlignment="Left">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="DADOS DO USUÁRIO" FontWeight="Bold" Foreground="#27AE60" Margin="0,0,0,15"/>
+                        
+                        <!-- ID e Ativo -->
+                        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,10,10">
+                            <TextBlock Text="ID" FontWeight="Bold"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox x:Name="txtId" Width="60" Height="35" IsReadOnly="True" Background="#F0F2F5" VerticalContentAlignment="Center"/>
+                                <Button x:Name="btnPesquisar" Content="🔍" Width="35" Height="35" Margin="5,0,0,0" Click="btnPesquisar_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <CheckBox x:Name="chkAtivo" Grid.Row="1" Grid.Column="1" Content="ATIVO" IsChecked="True" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,10,0,0"/>
+
+                        <!-- Login e Nome -->
+                        <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,10,10">
+                            <TextBlock Text="LOGIN" FontWeight="Bold"/>
+                            <TextBox x:Name="txtLogin" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="2" Grid.Column="1" Margin="0,0,0,10">
+                            <TextBlock Text="NOME" FontWeight="Bold"/>
+                            <TextBox x:Name="txtNome" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Senha e Perfil -->
+                        <StackPanel Grid.Row="3" Grid.Column="0" Margin="0,0,10,10">
+                            <TextBlock Text="SENHA" FontWeight="Bold"/>
+                            <PasswordBox x:Name="txtSenha" Height="35" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Row="3" Grid.Column="1" Margin="0,0,0,10">
+                            <TextBlock Text="PERFIL" FontWeight="Bold"/>
+                            <ComboBox x:Name="cbPerfil" Height="35" VerticalContentAlignment="Center">
+                                <ComboBoxItem Content="ADMINISTRADOR"/>
+                                <ComboBoxItem Content="OPERADOR"/>
+                                <ComboBoxItem Content="VENDEDOR"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <!-- Botões de Ação -->
+        <Border Grid.Row="2" Background="#F1F3F4" Margin="-10" Padding="20">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="btnNovo" Content="NOVO" Width="100" Height="35" Margin="0,0,10,0" Background="White" Click="btnNovo_Click"/>
+                <Button x:Name="btnExcluir" Content="EXCLUIR" Width="100" Height="35" Margin="0,0,10,0" Background="#E74C3C" Foreground="White" Click="btnExcluir_Click"/>
+                <Button x:Name="btnSalvar" Content="SALVAR" Width="120" Height="35" Background="#27AE60" Foreground="White" FontWeight="Bold" Click="btnSalvar_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

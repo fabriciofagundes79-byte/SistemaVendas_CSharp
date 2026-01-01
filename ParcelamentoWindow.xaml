@@ -1,0 +1,83 @@
+<Window x:Class="SistemaVendas.ParcelamentoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Configurar Parcelamento" Height="500" Width="600"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Background="#F5F7F9">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="CONFIGURAÇÃO DE PARCELAMENTO" FontSize="18" FontWeight="Bold" Foreground="#2D3E50" Margin="0,0,0,20"/>
+
+        <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="15" Margin="0,0,0,20">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="VALOR TOTAL:" VerticalAlignment="Center" FontWeight="Bold" Foreground="#666" Margin="0,0,10,0"/>
+                <TextBlock x:Name="lblValorTotal" Text="R$ 0,00" FontSize="24" FontWeight="Bold" Foreground="#27AE60"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="2" Background="White" CornerRadius="8" Padding="15" Margin="0,0,0,20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                    <TextBlock Text="Nº Parcelas" Foreground="#666" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="cbParcelas" SelectedIndex="0">
+                        <ComboBoxItem Content="1"/>
+                        <ComboBoxItem Content="2"/>
+                        <ComboBoxItem Content="3"/>
+                        <ComboBoxItem Content="4"/>
+                        <ComboBoxItem Content="5"/>
+                        <ComboBoxItem Content="6"/>
+                        <ComboBoxItem Content="12"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                    <TextBlock Text="Intervalo (Dias)" Foreground="#666" Margin="0,0,0,5"/>
+                    <TextBox x:Name="txtIntervalo" Text="30"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Margin="0,0,10,0">
+                    <TextBlock Text="1º Vencimento" Foreground="#666" Margin="0,0,0,5"/>
+                    <DatePicker x:Name="dpPrimeiroVencimento"/>
+                </StackPanel>
+
+                <Button Grid.Column="3" Content="Gerar" Width="80" Height="35" VerticalAlignment="Bottom"
+                        Background="#27AE60" Foreground="White" FontWeight="Bold" BorderThickness="0" Click="btnGerar_Click"/>
+            </Grid>
+        </Border>
+
+        <DataGrid x:Name="dgParcelas" Grid.Row="3" AutoGenerateColumns="False" IsReadOnly="False" 
+                  Background="White" BorderBrush="#DDD" GridLinesVisibility="Horizontal">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Parcela" Binding="{Binding Numero}" Width="80" IsReadOnly="True"/>
+                <DataGridTextColumn Header="Vencimento" Binding="{Binding DataVencimento, StringFormat=dd/MM/yyyy}" Width="150"/>
+                <DataGridTextColumn Header="Valor" Binding="{Binding Valor, StringFormat=N2}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button x:Name="btnImprimir" Content="🖨️ Imprimir" Width="110" Height="35" Margin="0,0,10,0" Background="#607D8B" Foreground="White" FontWeight="Bold" BorderThickness="0" Click="btnImprimir_Click"/>
+            <Button x:Name="btnExportarPDF" Content="PDF" Width="80" Height="35" Margin="0,0,10,0" Background="#E91E63" Foreground="White" FontWeight="Bold" BorderThickness="0" Click="btnExportarPDF_Click"/>
+            <Button x:Name="btnExportarExcel" Content="Excel" Width="80" Height="35" Margin="0,0,10,0" Background="#388E3C" Foreground="White" FontWeight="Bold" BorderThickness="0" Click="btnExportarExcel_Click"/>
+            <Button x:Name="btnCancelar" Content="Cancelar" Width="100" Height="35" Margin="0,0,10,0" Background="#95A5A6" Foreground="White" FontWeight="Bold" BorderThickness="0" Click="btnCancelar_Click"/>
+            <Button x:Name="btnConfirmar" Content="Confirmar" Width="100" Height="35" Background="#27AE60" Foreground="White" FontWeight="Bold" BorderThickness="0" Click="btnConfirmar_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
